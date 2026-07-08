@@ -61,15 +61,33 @@ tokenstead project --loc 1500 --task "REST API with auth and tests" -m qwen3-235
 
 These heuristics are approximate. For an exact quote on a real prompt, count its tokens and use `tokenstead cost`.
 
+### `tokenstead benchmark --tag <ollama_tag>`
+
+A first-party measurement wizard. Prints the exact `ollama run <tag>` command for a model, walks you through capturing the tok/s, memory used, and context you observe, then opens a pre-filled deep-link to `/benchmarks/new` so your number lands in the database as a real community-verified row instead of a bandwidth-formula estimate. This is how a flagged "estimated" combo on the site becomes "measured."
+
+```sh
+tokenstead benchmark --tag qwen3.6:35b-a3b-q4_K_M
+tokenstead benchmark --tag qwen3.6:35b-a3b-q4_K_M --tps 42.5 --memory-used 18.2 --chip "M4 Pro" --memory 24 --no-open
+tokenstead benchmark --tag qwen3.6:35b-a3b-q4_K_M --tps 42.5 --memory-used 18.2 --chip "M4 Pro" --memory 24 --json
+```
+
+The interactive flow prompts for any field you do not pass as a flag, so you can run it with no arguments after `ollama run` finishes. `--no-open` prints the deep-link without launching a browser; `--json` emits the measurement and URL as JSON for scripting. The deep-link pre-fills the numeric measurement fields (`tokens_per_second`, `memory_gb`, `memory_used_gb`, `context_tokens_used`) and a structured first-party note - you pick the chip and model variant from the form's dropdowns. Optional `--chip-id`, `--variant-id`, and `--runtime-id` flags pre-fill those dropdowns too if you know the IDs.
+
 ## Options
 
 | Flag | Applies to | Meaning |
 | --- | --- | --- |
 | `-m`, `--model <slug>` | cost, project | model slug (see `tokenstead models`) |
+| `--tag <ollama_tag>` | benchmark | ollama model tag, e.g. `qwen3.6:35b-a3b-q4_K_M` |
 | `--in`, `--out`, `--cache <n>` | cost | input / output / cached-prompt token counts |
 | `--loc <n>` | project | lines of code to generate |
 | `--task <text>` | project | task description; drives prompt token estimate |
 | `--provider <name>` | cost | price against a named provider instead of cheapest |
+| `--tps <n>` | benchmark | measured tok/s (bypasses the prompt) |
+| `--memory-used <GB>` | benchmark | memory ollama reported (see `ollama ps`) |
+| `--chip <name>` | benchmark | chip name for the notes, e.g. "M4 Pro" |
+| `--memory <GB>` | benchmark | system memory in GB |
+| `--no-open` | benchmark | print the deep-link without opening a browser |
 | `--api <url>` | all | override the base host (default `https://tokenstead.ai`) |
 | `--json` | all | emit machine-readable JSON instead of tables |
 

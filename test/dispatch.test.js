@@ -73,3 +73,27 @@ test("'models' dispatches to the command and returns 0", async () => {
     console.log = orig;
   }
 });
+
+test("'benchmark' dispatches with all flags + --no-open (no stdin, no browser)", async () => {
+  const lines = [];
+  const orig = console.log;
+  console.log = (...a) => lines.push(a.join(" "));
+  try {
+    const code = await dispatch(
+      {
+        command: "benchmark",
+        flags: {
+          tag: "qwen3.6:35b-a3b-q4_K_M", tps: "42.5", "memory-used": "18.2",
+          context: "4096", chip: "M4 Pro", memory: "24", "no-open": true,
+        },
+      },
+      stubFetcher({})
+    );
+    assert.equal(code, 0);
+    const out = lines.join("\n");
+    assert.match(out, /ollama run qwen3\.6:35b-a3b-q4_K_M/);
+    assert.match(out, /\/benchmarks\/new\?/);
+  } finally {
+    console.log = orig;
+  }
+});
