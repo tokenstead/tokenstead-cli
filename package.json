@@ -1,0 +1,41 @@
+{
+  "name": "tokenstead",
+  "version": "0.1.0",
+  "description": "Companion CLI for tokenstead.ai - list models, compare API token pricing, and estimate project token costs. Reads the public JSON feeds at tokenstead.ai/pricing.json and tokenstead.ai/models/:slug/pricing.json.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "tokenstead": "bin/tokenstead.js"
+  },
+  "exports": {
+    ".": "./lib/index.js"
+  },
+  "files": [
+    "bin",
+    "lib"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=5000 test/*.test.js",
+    "test:verbose": "node --test --test-timeout=5000 test/*.test.js --test-reporter=spec"
+  },
+  "keywords": [
+    "tokenstead",
+    "llm",
+    "tokens",
+    "pricing",
+    "cli",
+    "local-ai",
+    "inference"
+  ],
+  "homepage": "https://tokenstead.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tokenstead/tokenstead-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tokenstead/tokenstead-cli/issues"
+  }
+}

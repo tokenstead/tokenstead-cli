@@ -1,0 +1,48 @@
+{
+  "source": "tokenstead.ai",
+  "unit": "USD per 1M tokens",
+  "verified_at": "2026-07-08T04:07:01Z",
+  "note": "Cheapest per model is the lowest input $/M among active per-token offerings. Fetch a model's pricing_json for the full provider table.",
+  "models": [
+    {
+      "slug": "gemma-4-31b",
+      "name": "Gemma 4 31B",
+      "developer": "Google",
+      "params_b": 31.0,
+      "context_window_k": 128,
+      "provider_count": 2,
+      "cheapest_api": {
+        "provider": "OpenRouter",
+        "input_per_1m": 0.10,
+        "output_per_1m": 0.20,
+        "cache_per_1m": 0.025,
+        "referral_url": null,
+        "website_url": "https://openrouter.ai"
+      },
+      "pricing_page": "https://tokenstead.ai/models/gemma-4-31b/pricing",
+      "pricing_json": "https://tokenstead.ai/models/gemma-4-31b/pricing.json",
+      "estimator_url": "https://tokenstead.ai/token-counter",
+      "verified_at": "2026-07-08T04:07:01Z"
+    },
+    {
+      "slug": "glm-5-2",
+      "name": "GLM 5.2",
+      "developer": "Zhipu",
+      "params_b": 230.0,
+      "context_window_k": 200,
+      "provider_count": 3,
+      "cheapest_api": {
+        "provider": "Z.ai",
+        "input_per_1m": 0.60,
+        "output_per_1m": 2.20,
+        "cache_per_1m": 0.15,
+        "referral_url": "https://z.ai/r/tokenstead",
+        "website_url": "https://z.ai"
+      },
+      "pricing_page": "https://tokenstead.ai/models/glm-5-2/pricing",
+      "pricing_json": "https://tokenstead.ai/models/glm-5-2/pricing.json",
+      "estimator_url": "https://tokenstead.ai/token-counter?model_id=catalog-42",
+      "verified_at": "2026-07-08T03:55:00Z"
+    }
+  ]
+}

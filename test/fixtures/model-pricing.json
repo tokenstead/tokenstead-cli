@@ -1,0 +1,59 @@
+{
+  "model": {
+    "slug": "glm-5-2",
+    "name": "GLM 5.2",
+    "developer": "Zhipu",
+    "context_window_k": 200,
+    "params_b": 230.0,
+    "page_url": "https://tokenstead.ai/models/glm-5-2/pricing",
+    "estimator_url": "https://tokenstead.ai/token-counter?model_id=catalog-42"
+  },
+  "cheapest_api": {
+    "provider": "Z.ai",
+    "input_per_1m": 0.60,
+    "output_per_1m": 2.20,
+    "cache_per_1m": 0.15,
+    "referral_url": "https://z.ai/r/tokenstead",
+    "website_url": "https://z.ai"
+  },
+  "providers": [
+    {
+      "provider": "Z.ai",
+      "type": "api",
+      "input_per_1m": 0.60,
+      "output_per_1m": 2.20,
+      "cache_per_1m": 0.15,
+      "throughput_tps": 145.0,
+      "latency_ms": 420,
+      "uptime_pct": 99.5,
+      "stale": false,
+      "risky": false,
+      "avoid": false,
+      "pricing_verified_at": "2026-07-08T03:55:00Z",
+      "referral_url": "https://z.ai/r/tokenstead",
+      "website_url": "https://z.ai"
+    },
+    {
+      "provider": "OpenRouter",
+      "type": "api",
+      "input_per_1m": 0.88,
+      "output_per_1m": 2.60,
+      "cache_per_1m": null,
+      "throughput_tps": 120.0,
+      "latency_ms": 510,
+      "uptime_pct": 99.9,
+      "stale": false,
+      "risky": false,
+      "avoid": false,
+      "pricing_verified_at": "2026-07-08T04:07:01Z",
+      "referral_url": null,
+      "website_url": "https://openrouter.ai"
+    }
+  ],
+  "subscriptions": [],
+  "verified_at": "2026-07-08T04:07:01Z",
+  "any_stale": false,
+  "source": "tokenstead.ai",
+  "unit": "USD per 1M tokens",
+  "note": "Synced from OpenRouter. Verify current pricing on the provider's site before committing."
+}
